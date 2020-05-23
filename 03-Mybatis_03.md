@@ -44,11 +44,52 @@ MyBatis 在初始化时，根据`<dataSource>`的 type 属性来创建相应类�
 
 #### 1.1.3 Mybatis 中DataSource的存取
 
+1. MyBatis 是通过工厂模式来创建数据源 `DataSource` 对象的 MyBatis 定义了抽象的工厂接口：`org.apache.ibatis.datasource.DataSourceFactory`，通过其 `getDataSource()` 方法返回数据源`DataSource`。
 
+   ```java
+   package org.apache.ibatis.datasource;
+   
+   import java.util.Properties;
+   import javax.sql.DataSource;
+   
+   /**
+   * @author Clinton Begin
+   */
+   public interface DataSourceFactory {
+       void setProperties(Properties props);
+       DataSource getDataSource();
+   }
+   ```
+
+2. MyBatis创建了 `DataSource` 实例后，会将其放到 `Configuration` 对象内的 `Environment` 对象中， 供
+
+   以后使用。
 
 
 
 #### 1.1.4 Mybatis 中连接的获取过程分析
+
+* 当需要创建 `SqlSession` 对象并需要执行 SQL 语句时，这时候 MyBatis 才会去调用 `dataSource` 对象创建 `java.sql.Connection` 对象。也就是说，`java.sql.Connection`对象的创建一直延迟到执行SQL语句时。
+
+
+
+* 分析：在PooledDataSource.class中存在以下过程
+
+  <img src="https://github.com/IvanBao97/SSM-SpringMVC-Spring-Mybatis/blob/master/SSM_Note_Img/Mybatis/Day03/pool.png?raw=true" alt="pool.png"  />
+
+
+
+* getConnection源码
+
+  ```java
+  public Connection getConnection() throws SQLException {
+      return this.popConnection(this.dataSource.getUsername(), this.dataSource.getPassword()).getProxyConnection();
+  }
+  
+  public Connection getConnection(String username, String password) throws SQLException {
+      return this.popConnection(username, password).getProxyConnection();
+  }
+  ```
 
 
 
