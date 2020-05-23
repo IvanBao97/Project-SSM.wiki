@@ -845,6 +845,8 @@ public class MybatisTest {
 
 <img src="https://github.com/IvanBao97/SSM-SpringMVC-Spring-Mybatis/blob/master/SSM_Note_Img/Mybatis/Day01/Factory.png?raw=true" alt="Factory.png" style="zoom: 50%;" />
 
+<br/>
+
 #### 4.2 代理模式
 
 抽象角色：通过接口或抽象类声明真实角色实现的业务方法。
@@ -853,33 +855,25 @@ public class MybatisTest {
 
 <img src="https://github.com/IvanBao97/SSM-SpringMVC-Spring-Mybatis/blob/master/SSM_Note_Img/Mybatis/Day01/Proxy.png?raw=true" alt="Proxy.png" style="zoom:67%;" />
 
+<br/>
+
 #### 4.3 构建者模式
 
 <img src="https://github.com/IvanBao97/SSM-SpringMVC-Spring-Mybatis/blob/master/SSM_Note_Img/Mybatis/Day01/Builder.png?raw=true" alt="Builder.png" style="zoom:50%;" />
 
 
 
-**抽象创建者角色**：给出一个抽象接口，以规范产品对象的各个组成成分的建造。一般而言，此接口独立于应用
+**抽象创建者角色**：给出一个抽象接口，以规范产品对象的各个组成成分的建造。一般而言，此接口独立于应用程序的商业逻辑。模式中直接创建产品对象的是具体创建者角色。具体创建者必须实现这个接口的两种方法：一是建造方法，比如图中的 buildPart1 和 buildPart2 方法；另一种是结果返回方法，即图中的 getProduct 方法。一般来说，产品所包含的零件数目与建造方法的数目相符。换言之，有多少零件，就有多少相应的建造方法。
 
-程序的商业逻辑。模式中直接创建产品对象的是具体创建者角色。具体创建者必须实现这个接口的两种方法：一是
-
-建造方法，比如图中的 buildPart1 和 buildPart2 方法；另一种是结果返回方法，即图中的 getProduct 方
-
-法。一般来说，产品所包含的零件数目与建造方法的数目相符。换言之，有多少零件，就有多少相应的建造方法。
-
-**具体创建者角色：**他们在应用程序中负责创建产品的实例。这个角色要完成的任务包括：
+**具体创建者角色**：他们在应用程序中负责创建产品的实例。这个角色要完成的任务包括：
 
 1. 实现抽象创建者所声明的抽象方法，给出一步一步的完成产品创建实例的操作。
 
 2. 在创建完成后，提供产品的实例。
 
-**导演者角色：**这个类调用具体创建者角色以创建产品对象。但是导演者并没有产品类的具体知识，真正拥有产
+**导演者角色**：这个类调用具体创建者角色以创建产品对象。但是导演者并没有产品类的具体知识，真正拥有产品类的具体知识的是具体创建者角色。
 
-品类的具体知识的是具体创建者角色。
-
-**产品角色：**产品便是建造中的复杂对象。一般说来，一个系统中会有多于一个的产品类，而且这些产品类并不
-
-一定有共同的接口，而完全可以使不相关联的。
+**产品角色**：产品便是建造中的复杂对象。一般说来，一个系统中会有多于一个的产品类，而且这些产品类并不一定有共同的接口，而完全可以使不相关联的。
 
 
 
