@@ -61,9 +61,7 @@ MyBatis 在初始化时，根据`<dataSource>`的 type 属性来创建相应类�
    }
    ```
 
-2. MyBatis创建了 `DataSource` 实例后，会将其放到 `Configuration` 对象内的 `Environment` 对象中， 供
-
-   以后使用。
+2. MyBatis创建了 `DataSource` 实例后，会将其放到 `Configuration` 对象内的 `Environment` 对象中， 供以后使用。
 
 
 
