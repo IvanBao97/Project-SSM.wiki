@@ -545,7 +545,7 @@ public class MybatisTest {
 
       * 写法：http://localhost:8080/xxx/xxx
 
-        ​			协议      主机    端口      URI
+        ​			          协议      主机    端口      URI
 
     * URI (Uniform Resource Identifier) 统一资源标识符，可以在web应用中唯一定位一个资源
 
