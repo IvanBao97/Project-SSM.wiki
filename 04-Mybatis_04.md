@@ -11,8 +11,6 @@
 * 好处：
   * 先从单表查询，需要时再从关联表去关联查询，大大提高数据库性能，因为查询单表要比关联查询多张表速度要快。
 
-* 坏处：
-  * 213123
 * 使用：
   * 一对多 / 多对多：通常情况下，采用延迟加载
   * 多对一 / 一对一：通常情况下，采用立即加载
@@ -352,7 +350,8 @@ PUBLIC "-//mybatis.org//DTD Config 3.0//EN"
 			<!-- 配置事务的类型是 JDBC --> 
             <transactionManager type="JDBC"></transactionManager>
 			<!-- 配置数据源 --> 
-            <dataSource type="POOLED"> <property name="driver" value="${jdbc.driver}"/>
+            <dataSource type="POOLED"> 
+                <property name="driver" value="${jdbc.driver}"/>
                 <property name="url" value="${jdbc.url}"/>
                 <property name="username" value="${jdbc.username}"/>
                 <property name="password" value="${jdbc.password}"/>
