@@ -219,6 +219,7 @@ public class Account implements Serializable {
 <br>
 
 * 用于注入数据的注解：作用和 \<property> 标签实现的功能一样
+
   * **@Autowired**
     * 作用：自动按照类型注入。只要容器中由唯一的一个 bean 对象类型和要注入的变量类型匹配，就可以注入成功
     * 出现位置：可以是变量上，也可以是方法上
@@ -259,29 +260,53 @@ public class Account implements Serializable {
 <br>
 
 * 和配置类有关的注解：
+
   * **@Configuration**
+
     * 作用：指定当前类是一个配置类
     * 细节：
       * 当配置类作为 AnnotationConfigApplicationContext对象创建的参数时，该注解可以不写
+
   * **@ComponentScan**
+
     * 作用：用于通过注解指定spring在创建容器时要扫描的包
+
     * 属性：
+
       * basePackages：用于指定创建容器时要扫描的包
+
       * value：和 basePackages 的作用一样
+
+      * 源码：
+
+        ```java
+        @AliasFor("basePackages")
+        String[] value() default {};
+        
+        @AliasFor("value")
+        String[] basePackages() default {};
+        ```
+
     * 等同于：bean.xml配置文件中的 `<context:component-scan base-package="com.bao">\</context:component-scan>`
+
   * **@Bean**
+
     * 作用：用于把当前方法的返回值作为bean对象存入spring的ioc容器中
     * 属性：
       * name：用于指定bean的id。默认值时当前方法的名称
     * 细节：
       * 当使用注解配置方法时，如果有参数，spring会取容器中查找有没有可用的bean对象
       * 查找方式和 @Autowired 注解一样
+
   * **@Import**
+
     * 作用：用于导入其他的配置类
     * 属性：
       * value：用于指定其他配置类的字节码
     * 当我们使用@Import注解后，有@Import注解的类就父配置类，被导入的类就是子配置类
+
   * **@PropertySource**
+
     * 作用：用于指定properties文件的位置
     * 属性：
       * value：指定文件的名称和路径
@@ -343,8 +368,8 @@ public class Account implements Serializable {
 
   ```java
   @Configuration
-  @ComponentScan({"com.bao", "config"})
-  @Import(JdbcConfig.class) //导入数据库配置类
+  @ComponentScan({"com.bao"})
+  @Import(JdbcConfig.class) //导入数据库配置类，导入后可以不写@ComponentScan注解
   public class SpringConfiguration {}
   ```
 
