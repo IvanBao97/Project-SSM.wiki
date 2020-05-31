@@ -219,7 +219,6 @@ public class Account implements Serializable {
 <br>
 
 * 用于注入数据的注解：作用和 \<property> 标签实现的功能一样
-
   * **@Autowired**
     * 作用：自动按照类型注入。只要容器中由唯一的一个 bean 对象类型和要注入的变量类型匹配，就可以注入成功
     * 出现位置：可以是变量上，也可以是方法上
@@ -282,7 +281,7 @@ public class Account implements Serializable {
     * 属性：
       * value：用于指定其他配置类的字节码
     * 当我们使用@Import注解后，有@Import注解的类就父配置类，被导入的类就是子配置类
-  *  **@PropertySource**
+  * **@PropertySource**
     * 作用：用于指定properties文件的位置
     * 属性：
       * value：指定文件的名称和路径
