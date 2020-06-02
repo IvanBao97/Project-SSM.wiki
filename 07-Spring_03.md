@@ -264,11 +264,11 @@
 
   * 创建方法：使用Enhancer类中的create方法
 
-    *          create方法的参数：
-               *          Class[]：字节码数组
-                          *          指定被代理对象的字节码
-               *          Callback：接口。用于提供增强的代码
-                          *          我们一般写的都是该接口的子接口实现类：MethodInterceptor
+    * create方法的参数：
+      * Class[]：字节码数组
+        * 指定被代理对象的字节码
+      * Callback：接口。用于提供增强的代码
+        * 我们一般写的都是该接口的子接口实现类：MethodInterceptor
 
   * 代码
 
